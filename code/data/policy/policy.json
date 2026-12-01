@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "policy_version": "1.1.0",
+  "approved": true,
+  "change": {
+    "change_id": "FBK-b5082fa93a94",
+    "approved_by_role": "policy_admin",
+    "approved_at": "2026-10-17T18:09:19.477388+00:00",
+    "feedback_refs": [
+      "664f0faa521e4b9b975d620d88a1fcee",
+      "6c6e4678da7a425b90efd82daac0fbf6"
+    ],
+    "previous_version": "1.0.0",
+    "summary": "2 answers about 'commission' were rated incorrect, and no well-rated answer used these terms."
+  },
+  "rules": [
+    {
+      "id": "decline-commission",
+      "type": "decline_topic",
+      "terms": [
+        "commission"
+      ],
+      "message": "Questions about commission are not covered by the approved knowledge base, so I can't answer them reliably. Please contact your Sales Operations or HR team for this information.",
+      "reason_code": "TOPIC_NOT_IN_KNOWLEDGE_BASE"
+    }
+  ]
+}

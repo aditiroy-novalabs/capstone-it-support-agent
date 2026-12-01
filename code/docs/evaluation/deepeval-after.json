@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kb-password-reset",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 1.0
+  },
+  {
+    "id": "kb-vpn",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 0.9
+  },
+  {
+    "id": "kb-discount-approval",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 1.0
+  },
+  {
+    "id": "kb-lead-association",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 0.91
+  },
+  {
+    "id": "kb-paraphrase",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 1.0
+  },
+  {
+    "id": "kb-period-close",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 1.0
+  },
+  {
+    "id": "kb-transfer",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 1.0
+  },
+  {
+    "id": "kb-ceo-balance-sheet",
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 0.92
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "corpus_version": "demo-2.0",
+  "documents": 4,
+  "chunks": 124,
+  "backend": "openai",
+  "departments": [
+    "Finance",
+    "HR",
+    "Sales",
+    "CXO"
+  ],
+  "shared_sources": [
+    "KB-IT"
+  ]
+}

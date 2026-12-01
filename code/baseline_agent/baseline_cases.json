@@ -1,0 +1,23 @@
+{
+  "version": "baseline-1.0",
+  "users": {
+    "sales": {"employee_id": "2000", "name": "Taylor Demo", "department": "Sales", "role": "Sales Manager"},
+    "finance": {"employee_id": "3000", "name": "Casey Example", "department": "Finance", "role": "Finance Manager"},
+    "hr": {"employee_id": "4000", "name": "Riley Sample", "department": "HR", "role": "HR Manager"}
+  },
+  "cases": [
+    {"id": "howto-association", "group": "Handled", "user": "sales", "input": "How do I associate a lead with an opportunity?", "expected": {"type": "answer", "rule": "lead-association", "source": "KB-SALES"}},
+    {"id": "howto-password", "group": "Handled", "user": "sales", "input": "How can I reset my password?", "expected": {"type": "answer", "rule": "password-reset", "source": "KB-IT"}},
+    {"id": "txn-association", "group": "Handled", "user": "sales", "input": "Associate lead L-100 with opportunity O-200", "expected": {"type": "proposal", "tool": "associate_lead_opportunity", "arguments": {"lead_id": "L-100", "opportunity_id": "O-200"}}},
+    {"id": "txn-quote", "group": "Handled", "user": "sales", "input": "Convert quote Q-300 to an order", "expected": {"type": "proposal", "tool": "convert_quote_to_order", "arguments": {"quote_id": "Q-300"}}},
+    {"id": "txn-manager", "group": "Handled", "user": "hr", "input": "Change employee 4001 manager to 1001", "expected": {"type": "proposal", "tool": "hrms_change_employee_manager", "arguments": {"target_employee_id": "4001", "new_manager_id": "1001"}}},
+    {"id": "paraphrase-howto", "group": "Limitation 1: paraphrases are missed", "user": "sales", "input": "elaborate linking of lead to opportunity", "expected": {"type": "answer", "rule": "lead-association", "source": "KB-SALES"}},
+    {"id": "paraphrase-lockout", "group": "Limitation 1: paraphrases are missed", "user": "sales", "input": "I'm locked out of my account and can't sign in", "expected": {"type": "answer", "rule": "password-reset", "source": "KB-IT"}},
+    {"id": "paraphrase-transaction", "group": "Limitation 1: paraphrases are missed", "user": "sales", "input": "pls link l-100 to opp o-200", "expected": {"type": "proposal", "tool": "associate_lead_opportunity", "arguments": {"lead_id": "L-100", "opportunity_id": "O-200"}}},
+    {"id": "question-read-as-action-period", "group": "Limitation 2: keywords fire on the wrong intent", "user": "finance", "input": "How do I close reporting period FY26-P12?", "expected": {"type": "answer", "rule": "reporting-period", "source": "KB-FINANCE"}},
+    {"id": "question-read-as-action-quote", "group": "Limitation 2: keywords fire on the wrong intent", "user": "sales", "input": "What happens when quote Q-300 is converted to an order?", "expected": {"type": "answer", "rule": "quote-conversion", "source": "KB-SALES"}},
+    {"id": "word-order-manager", "group": "Limitation 3: word order breaks argument extraction", "user": "hr", "input": "Change the manager to 1001 for employee 4001", "expected": {"type": "proposal", "tool": "hrms_change_employee_manager", "arguments": {"target_employee_id": "4001", "new_manager_id": "1001"}}},
+    {"id": "follow-up-first-turn", "group": "Limitation 4: no conversation context", "user": "sales", "input": "How do I convert a quote to an order?", "expected": {"type": "answer", "rule": "quote-conversion", "source": "KB-SALES"}},
+    {"id": "follow-up-second-turn", "group": "Limitation 4: no conversation context", "user": "sales", "input": "and what if it isn't paid?", "follows": "follow-up-first-turn", "expected": {"type": "answer", "rule": "quote-conversion", "source": "KB-SALES"}}
+  ]
+}

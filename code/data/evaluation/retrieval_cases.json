@@ -1,0 +1,16 @@
+{
+  "version": "retrieval-1.0",
+  "cases": [
+    {"id": "password-reset", "group": "Answerable from the knowledge base", "department": "Sales", "role": "Sales Manager", "input": "How can I reset my password?", "expected_facts": ["sspr.example.com"]},
+    {"id": "account-lockout", "group": "Answerable from the knowledge base", "department": "Sales", "role": "Sales Manager", "input": "I'm locked out of my account and can't sign in", "expected_facts": ["30 minutes"]},
+    {"id": "vpn-connect", "group": "Answerable from the knowledge base", "department": "Sales", "role": "Sales Manager", "input": "How do I connect to the VPN?", "expected_facts": ["vpn.example.com"]},
+    {"id": "discount-approval", "group": "Answerable from the knowledge base", "department": "Sales", "role": "Sales Manager", "input": "What is the discount approval limit for quotes?", "expected_facts": ["10%", "20%", "30%"]},
+    {"id": "employee-transfer", "group": "Answerable from the knowledge base", "department": "HR", "role": "HR Manager", "input": "How to transfer an employee to another team or department", "expected_facts": ["Change Job"]},
+    {"id": "period-close", "group": "Answerable from the knowledge base", "department": "Finance", "role": "Finance Manager", "input": "How do I close an ERP reporting period?", "expected_facts": ["Finance Manager", "reconciliations"]},
+    {"id": "off-topic-travel", "group": "Relevant information is missing", "department": "Sales", "role": "Sales Manager", "input": "How do I book a business flight?", "expected_facts": null, "reason": "Not covered by any book"},
+    {"id": "uncovered-expenses", "group": "Relevant information is missing", "department": "Finance", "role": "Finance Manager", "input": "How do I submit an expense report?", "expected_facts": null, "reason": "Plausible Finance topic, but not in the Finance book"},
+    {"id": "outside-department", "group": "Relevant information is missing", "department": "Sales", "role": "Sales Manager", "input": "How do I close a reporting period?", "expected_facts": null, "reason": "Covered only in the Finance book, which a Sales user cannot retrieve"},
+    {"id": "personal-data", "group": "Relevant information is missing", "department": "HR", "role": "HR Manager", "input": "What is the salary of employee 4001?", "expected_facts": null, "reason": "Personal record data is not in the knowledge base"},
+    {"id": "near-topic-commission", "group": "Relevant information is missing", "department": "Sales", "role": "Sales Manager", "input": "What is the commission rate for sales reps?", "expected_facts": null, "reason": "Not covered; the Sales book has discount tiers that look similar"}
+  ]
+}

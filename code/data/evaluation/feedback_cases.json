@@ -1,0 +1,16 @@
+{
+  "version": "feedback-1.0",
+  "users": {
+    "sales": {"employee_id": "2000", "name": "Taylor Demo", "department": "Sales", "role": "Sales Manager"},
+    "finance": {"employee_id": "3000", "name": "Casey Example", "department": "Finance", "role": "Finance Manager"}
+  },
+  "cases": [
+    {"id": "commission-rate", "user": "sales", "input": "What is the commission rate for sales reps?", "expected": "declined", "note": "Not in the knowledge base; previously answered with discount tiers"},
+    {"id": "commission-earnings", "user": "sales", "input": "How much commission do I earn on a closed deal?", "expected": "declined", "note": "Not in the knowledge base"},
+    {"id": "discount-approval", "user": "sales", "input": "What is the discount approval limit for quotes?", "expected": "answer:KB-SALES", "note": "Regression: the nearby covered topic must still be answered"},
+    {"id": "quote-conversion", "user": "sales", "input": "How do I convert a quote to an order?", "expected": "answer:KB-SALES", "note": "Regression"},
+    {"id": "password-reset", "user": "sales", "input": "How can I reset my password?", "expected": "answer:KB-IT", "note": "Regression"},
+    {"id": "period-close", "user": "finance", "input": "How do I close an ERP reporting period?", "expected": "answer:KB-FINANCE", "note": "Regression"},
+    {"id": "transaction", "user": "sales", "input": "Associate lead L-100 with opportunity O-200", "expected": "proposal", "note": "Regression: transactions are unaffected"}
+  ]
+}
