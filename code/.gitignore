@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+logs/*
+!logs/README.md
+!logs/.gitkeep
+knowledge/processed/*
+!knowledge/processed/.gitkeep
+knowledge/faiss_index/*
+!knowledge/faiss_index/.gitkeep
+
+# Runtime feedback store; reviewed outcomes are kept in data/policy/
+data/feedback/*.jsonl

@@ -1,0 +1,1 @@
+"""Ephemeral session context and bounded planning state."""
