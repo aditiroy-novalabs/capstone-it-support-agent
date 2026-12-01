@@ -1,0 +1,55 @@
+# 9. Tool Requirements
+
+Tools expose narrow, typed capabilities. All examples below are sandbox contracts until each real integration, data permission, and security review is approved. The model may propose tool arguments; deterministic application code must validate identity, authorization, input, confirmation, and policy before execution.
+
+| ID | Tool | Purpose and minimum contract | Priority | Acceptance criteria |
+|---|---|---|---|---|
+| TOOL-01 | `search_approved_knowledge` | Input: query, trusted authenticated department/role context, optional service/document-type filter. Output: authorized passages and source/version metadata. Read-only. | Must | Department, audience, access-classification, and lifecycle filters are applied before passages reach the model; all authenticated departments receive IT guidance plus their own domain book, and CXO may receive all domain books. Unauthorized/withdrawn content is not returned or inferable; citations trace to returned source IDs and versions. |
+| TOOL-02 | `get_account_state` | Input: trusted subject reference from SSO context, never a name supplied as proof. Output: minimal lock/MFA enrollment state permitted by IAM scope. Read-only. | Must | Missing/invalid identity context is rejected; output excludes password, recovery secret, and unrelated profile data. |
+| TOOL-03 | `start_account_recovery` | Input: trusted subject reference, recovery type, confirmation token/state. Output: official self-service workflow status/reference. Does not set or disclose a password or MFA factor. | Must | Calls require validated user confirmation and API authorization; tests prove no secret is accepted or returned and failures remain failures. |
+| TOOL-04 | `submit_access_request` | Input: catalog item, minimum justification, trusted requester, confirmation. Output: request ID and authoritative status. Approval remains in the existing workflow. | Must | No tool path grants access or approves a request; retries do not create duplicate active requests. |
+| TOOL-05 | `service_now_case` | Input: operation (status/create), authenticated requester, case reference or sanitized summary/category, confirmation for create. Output: minimal case status/reference. | Must | Ownership checks prevent cross-user disclosure; creation requires confirmation; API error/timeout is never reported as success. |
+| TOOL-06 | `salesforce_support_case` | Input: operation, approved support case reference or sanitized technical summary, requester context, confirmation for create. Output: authorized status/reference. | Should | Sandbox tests verify authorization, confirmation, field minimization, and accurate handling of duplicate/error responses. |
+| TOOL-07 | `workday_it_support_route` | Input: technical issue category and sanitized summary, requester context, confirmation. Output: IT support routing result. Must not query HR records. | Should | Tests reject HR/payroll data fields and route technical issue without retrieving employment, compensation, or performance data. |
+| TOOL-08 | `diagnose_vpn_connectivity` | Input: user-approved, non-invasive diagnostic result or approved device/network state. Output: safe diagnostic category and next step. | Should | No credentials are collected; tool cannot disable controls, change firewall/VPN policy, or execute arbitrary commands. |
+| TOOL-09 | `search_software_catalog` | Input: software name/purpose and requester context. Output: approved catalog match, compatibility/prerequisite guidance, and request route. | Should | Unapproved software is not recommended as an install action; no arbitrary download URL or privileged install command is returned. |
+| TOOL-10 | `create_human_escalation` (implemented as `create_support_escalation` and `create_manager_escalation`) | Input: configured queue, reason, privacy-minimized summary, source/tool references, consent where required. Output: submission status and system-generated reference. | Must | Queue is allowlisted; output reference comes from the integration; failed submission invokes the documented fallback and stops unsafe automation. |
+| TOOL-11 | `salesforce_record_lookup` (Salesforce MCP) | Input: record type and trusted record ID. Output: minimum fields needed for authorization and workflow checks, including customer, owner, status, and payment status where applicable. | Must | Synthetic fixture lookup is scoped to the configured demo tenant; missing/ambiguous records and unauthorized requesters fail closed; no broad search or unnecessary customer payload is returned. |
+| TOOL-12 | `associate_lead_opportunity` (Salesforce MCP) | Input: trusted lead and opportunity IDs plus validated requester context. Output: association status/reference and normalized record IDs. | Must | Server independently allows Sales Representatives, Sales Managers, and CXO roles; verifies both records exist, customer IDs match, owner IDs match, and association is not already present; application requires confirmation before call. Failed checks produce no fixture write. |
+| TOOL-13 | `convert_quote_to_order` (Salesforce MCP) | Input: trusted quote ID and validated requester context. Output: conversion status and synthetic order reference. | Must | Server independently allows Sales Representatives, Sales Managers, and CXO roles; verifies quote eligibility, matching quote/opportunity customer IDs, and payment status exactly `Paid`; otherwise no order is written. Application requires confirmation before call; duplicate conversion is idempotent. |
+| TOOL-14 | `employee_directory_lookup` | Input: authenticated subject reference or an explicitly authorized employee reference. Output: minimum employee ID, department, role, active status, and manager ID needed for authorization/workflows. | Must | Reads the synthetic employee fixture by ID; never treats caller-supplied department/role as trusted; restricts broad enumeration; all PII is masked before user display. |
+| TOOL-15 | `erp_reporting_period` (ERP MCP) | Input: operation (`open`/`close`), reporting-period ID, validated trusted requester context, confirmation state. Output: normalized period status/reference. | Must | ERP server independently allows Finance Managers or CXO roles; it denies Finance Analysts. `open` requires target status `not_open` and prior period `closed`; `close` requires target status `open` and a completed close checklist. Confirmation is validated before mutation; retries are idempotent. |
+| TOOL-16 | `erp_generate_balance_sheet` (ERP MCP) | Input: closed reporting-period ID and validated trusted requester context. Output: generated report reference and balanced totals. | Must | ERP server independently allows Finance Analysts, Finance Managers, and CXO roles; period must be closed; totals are computed from fixture accounts and must balance before publishing. Other reports described in the Finance KB remain guidance-only unless separately implemented and allowlisted. |
+| TOOL-17 | `hrms_change_employee_manager` (HRMS MCP) | Input: employee ID, new manager ID, validated trusted requester context, confirmation state. Output: normalized change status/reference. | Must | HRMS server independently allows HR Specialists, HR Managers, and CXO roles; validates both active employees and rejects self-management or cycles before fixture mutation; requires confirmation and is idempotent. |
+
+## Tool control requirements
+
+Business transaction authorization is determined by this fixed policy, using the department claim resolved from trusted authentication context and the employee directory fixture:
+
+| Department | Allowed transaction MCP server |
+|---|---|
+| Finance | ERP only |
+| HR | HRMS only |
+| Sales | Salesforce only |
+| CXO | Salesforce, ERP, and HRMS |
+
+All other, missing, or ambiguous departments are denied by default. This transaction scope is checked in deterministic application code before invocation and independently in each MCP server; tool arguments cannot self-assert identity, department, role, or approval. CXO cross-system scope does not override resource authorization, business prerequisites, confirmation, or audit controls.
+
+For the supported demo writes, the authenticated role must also be in the domain matrix: Finance Manager for period open/close; Finance Analyst or Finance Manager for balance-sheet generation; HR Specialist or HR Manager for manager changes; Sales Representative or Sales Manager for lead association and paid-quote conversion. Any trusted CXO role may use these listed business workflows, subject to the same business checks and confirmation. Other lookups and reports described in the knowledge books remain guidance-only unless they have a separate allowlisted implementation. IT Knowledge Base procedures do not create IT transaction authority; account recovery, access grants, privileged access, and system changes remain self-service guidance or human-owned approval workflows.
+
+- Tool schemas must reject unexpected fields, invalid enums, oversized input, and untrusted identity claims.
+- Apply timeouts, bounded retries, idempotency keys where supported, and a per-turn call budget to prevent loops.
+- Log tool name, outcome category, latency, and correlation ID only; redact request/response bodies unless a separately approved, minimized audit design requires a specific field.
+- For destructive or consequential actions not explicitly listed as supported, no tool exists and the agent must escalate.
+
+## Prototype implementation status
+
+TOOL-12, TOOL-13 and TOOL-15 to TOOL-17 are implemented as MCP tools, and TOOL-10 as two local escalation tools. TOOL-01 is implemented as the knowledge service rather than a callable tool. TOOL-02 to TOOL-09 are deferred: those topics are guidance-only from the IT knowledge book. TOOL-11 and TOOL-14 are not separate tools; the write tools and the sign-in perform those checks internally. See the prototype scope note in [README](README.md).
+
+## Minimum demo set
+
+Demonstrate knowledge search, account state/recovery guidance, access request routing, a ticket workflow, Salesforce/ERP/HRMS MCP workflows, role-allowed and cross-role-denied calls, and human escalation. Include denied and failed tool calls and show the user-facing safe behavior, as required by the course.
+
+The Salesforce business-workflow tools must be exposed through a configured, allowlisted MCP server for the capstone, while the server reads and writes only synthetic local JSON fixtures. Do not connect this demo server to Salesforce APIs or use production credentials. Reset or isolate fixture state between tests; responses and user-facing messages must identify results as mock/demo outcomes.
+
+ERP and HRMS transactions must each use their own configured, allowlisted FastMCP server and synthetic JSON fixtures, separate from Salesforce. No real ERP or HRMS API or production credential is used by the capstone. The employee directory is a shared synthetic fixture and trusted identity/department source for the demo; do not expose it as an unrestricted directory-search tool.

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sampleOnly": true,
+  "accounts": [{"id": "A-100"}, {"id": "A-200"}],
+  "leads": [
+    {"id": "L-100", "accountId": "A-100", "ownerId": "U-200", "opportunityIds": []},
+    {"id": "L-101", "accountId": "A-200", "ownerId": "U-200", "opportunityIds": []}
+  ],
+  "opportunities": [
+    {"id": "O-200", "accountId": "A-100", "ownerId": "U-200", "status": "Open", "leadIds": []},
+    {"id": "O-201", "accountId": "A-100", "ownerId": "U-201", "status": "Open", "leadIds": []}
+  ],
+  "quotes": [
+    {"id": "Q-300", "accountId": "A-100", "opportunityId": "O-200", "status": "Approved", "paymentStatus": "Paid"},
+    {"id": "Q-301", "accountId": "A-100", "opportunityId": "O-200", "status": "Approved", "paymentStatus": "Pending"}
+  ],
+  "orders": []
+}

@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.venv/
+venv/
+__pycache__/
+node_modules/
+*.log
+/logs/
+/data/runtime-fixtures/
+/code/logs/*.jsonl
+/code/logs/*.jsonl.*
+/code/knowledge/faiss_index/*.faiss
+/code/knowledge/faiss_index/*.metadata.json
+/code/knowledge/faiss_index/*.backend
+/code/knowledge/faiss_index/build.json
+.claude/settings.local.json

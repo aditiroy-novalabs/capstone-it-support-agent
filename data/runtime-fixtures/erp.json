@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sampleOnly": true,
+  "currency": "USD",
+  "periods": [
+    {
+      "periodId": "FY26-P10",
+      "status": "closed",
+      "priorPeriodId": null,
+      "closeChecklist": {
+        "reconciliationsComplete": true,
+        "approvalRecorded": true
+      }
+    },
+    {
+      "periodId": "FY26-P11",
+      "status": "closed",
+      "priorPeriodId": "FY26-P10",
+      "closeChecklist": {
+        "reconciliationsComplete": true,
+        "approvalRecorded": true
+      }
+    },
+    {
+      "periodId": "FY26-P12",
+      "status": "not_open",
+      "priorPeriodId": "FY26-P11",
+      "closeChecklist": {
+        "reconciliationsComplete": true,
+        "approvalRecorded": true
+      }
+    }
+  ],
+  "accountBalances": [
+    {"accountId": "AC-1000", "category": "asset", "amountMinor": 10000000},
+    {"accountId": "AC-1100", "category": "asset", "amountMinor": 5000000},
+    {"accountId": "AC-2000", "category": "liability", "amountMinor": 4000000},
+    {"accountId": "AC-2100", "category": "liability", "amountMinor": 2000000},
+    {"accountId": "AC-3000", "category": "equity", "amountMinor": 9000000}
+  ],
+  "balanceSheets": []
+}

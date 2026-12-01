@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sampleOnly": true,
+  "employees": [
+    {"employeeId": "1000", "managerId": null, "active": true},
+    {"employeeId": "3000", "managerId": "1000", "active": true},
+    {"employeeId": "3001", "managerId": "3000", "active": true},
+    {"employeeId": "4000", "managerId": "1001", "active": true},
+    {"employeeId": "4001", "managerId": "4000", "active": true},
+    {"employeeId": "2000", "managerId": "1000", "active": true},
+    {"employeeId": "2001", "managerId": "2000", "active": true},
+    {"employeeId": "1001", "managerId": "1000", "active": true},
+    {"employeeId": "1002", "managerId": "1000", "active": true}
+  ],
+  "managerChanges": []
+}

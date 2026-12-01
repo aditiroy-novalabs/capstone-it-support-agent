@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "sampleOnly": true,
+  "employees": [
+    {
+      "employeeId": "1000",
+      "name": "Alex Sample",
+      "department": "CXO",
+      "role": "CEO",
+      "managerId": null,
+      "active": true
+    },
+    {
+      "employeeId": "3000",
+      "name": "Casey Example",
+      "department": "Finance",
+      "role": "Finance Manager",
+      "managerId": "1000",
+      "active": true
+    },
+    {
+      "employeeId": "3001",
+      "name": "Jordan Demo",
+      "department": "Finance",
+      "role": "Finance Analyst",
+      "managerId": "3000",
+      "active": true
+    },
+    {
+      "employeeId": "4000",
+      "name": "Riley Sample",
+      "department": "HR",
+      "role": "HR Manager",
+      "managerId": "1001",
+      "active": true
+    },
+    {
+      "employeeId": "4001",
+      "name": "Morgan Example",
+      "department": "HR",
+      "role": "HR Specialist",
+      "managerId": "4000",
+      "active": true
+    },
+    {
+      "employeeId": "2000",
+      "name": "Taylor Demo",
+      "department": "Sales",
+      "role": "Sales Manager",
+      "managerId": "1000",
+      "active": true
+    },
+    {
+      "employeeId": "2001",
+      "name": "Jamie Sample",
+      "department": "Sales",
+      "role": "Sales Representative",
+      "managerId": "2000",
+      "active": true
+    },
+    {
+      "employeeId": "1001",
+      "name": "Avery Example",
+      "department": "CXO",
+      "role": "Chief Operating Officer",
+      "managerId": "1000",
+      "active": true
+    },
+    {
+      "employeeId": "1002",
+      "name": "Quinn Example",
+      "department": "CXO",
+      "role": "Chief Information Officer",
+      "managerId": "1000",
+      "active": true
+    }
+  ]
+}
